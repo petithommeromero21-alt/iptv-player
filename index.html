@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPTV Player</title>
+<style>
+body { margin:0; background:#000; }
+video { width:100%; height:100vh; background:#000; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+
+<video id="video" controls autoplay></video>
+
+<script>
+var url = "http://ip.sltv.be:8080/Abbeschaib/xiYnPdjCgm/1941";
+
+if (Hls.isSupported()) {
+    var video = document.getElementById("video");
+    var hls = new Hls();
+    hls.loadSource(url);
+    hls.attachMedia(video);
+} else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+    video.src = url;
+}
+</script>
+
+</body>
+</html>
